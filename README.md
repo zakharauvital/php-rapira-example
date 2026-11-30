@@ -30,7 +30,7 @@ make k6.load    # 1000 RPS for 30s
 app/
   worker.php              the receive() loop from the documentation
   src/App.php             the handler, created once per worker
-tests/k6/
+benchmarks/k6/
   lib/hello.js            shared request and checks for GET /hello
   smoke.js                100 iterations, every check must pass
   load.js                 1000 RPS for 30s with latency and error thresholds

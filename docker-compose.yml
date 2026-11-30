@@ -23,6 +23,6 @@ services:
     environment:
       BASE_URL: http://app:8000
     volumes:
-      - ./tests/k6:/scripts:ro
+      - ./benchmarks/k6:/scripts:ro
     depends_on:
       - app
