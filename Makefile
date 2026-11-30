@@ -4,7 +4,7 @@ SHELL := /bin/bash
 
 APP_PORT ?= 8000
 
-.PHONY: help init build build.prod start stop restart logs shell composer.install check k6.smoke k6.load
+.PHONY: help init build build.prod start stop restart logs shell composer.install check k6.smoke k6.load k6.stress
 
 help: ## Display available commands
 	@printf "\033[0;36mAvailable commands:\033[0m\n"
@@ -53,3 +53,7 @@ k6.smoke: ## Run k6 smoke test
 k6.load: ## Run k6 load test (1000 RPS for 30s)
 	@printf "\033[0;36mk6 load test: \033[0m\n"
 	@docker compose --profile k6 run --rm k6 run /scripts/load.js
+
+k6.stress: ## Run k6 stress test (ramp 1000 -> 20000 RPS, stops at the limit)
+	@printf "\033[0;36mk6 stress test: \033[0m\n"
+	@docker compose --profile k6 run --rm k6 run /scripts/stress.js

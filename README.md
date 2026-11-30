@@ -18,11 +18,30 @@ The PHP code stays in memory in Dispatcher mode, so run `make restart` after cha
 [k6](https://grafana.com/docs/k6/latest/) runs in Docker through the `k6` compose profile, so no local install is needed. Start the environment first.
 
 ```sh
-make k6.smoke   # 100 requests, all checks must pass
-make k6.load    # 1000 RPS for 30s
+make k6.smoke    # 100 requests, all checks must pass
+make k6.load     # 1000 RPS for 30s
+make k6.stress   # ramp from 1000 to 50000 RPS until the server saturates
 ```
 
-`load.js` thresholds: `p(95) < 50ms`, `p(99) < 100ms`, under 1% failed requests, no dropped iterations.
+- `load.js` thresholds: `p(95) < 50ms`, `p(99) < 100ms`, under 1% failed requests, no dropped iterations.
+- `stress.js` stops at `p(95) > 50ms`, at 1% failed requests or at 10000 dropped iterations. The `target_rps` metric shows the request rate at which it stopped. Under an arrival-rate executor a saturated system drops iterations rather than queuing them, so dropped iterations are usually the first threshold to fail.
+
+### CPU limits
+
+`APP_CPUS` and `K6_CPUS` in `.env` cap the CPUs of Rapira and k6, so they do not compete for the same cores. k6 spends more CPU per request than Rapira does, so it gets the larger share: with equal shares k6 saturates first and the test measures k6. Check both with `docker stats` during a run: the side near its limit is the bottleneck.
+
+The defaults (1 and 3) fit a Docker VM with 4 CPUs. On Docker Desktop, raise the VM CPU count in its settings before raising the limits.
+
+### Results
+
+Docker Desktop on Apple Silicon, 4-CPU VM, `APP_CPUS=1`, `K6_CPUS=3`, 4 worker processes:
+
+| Test   | Rate                                 | p95     | Failed |
+| ------ | ------------------------------------ | ------- | ------ |
+| load   | 1000 RPS                             | 3.75 ms | 0%     |
+| stress | about 35000 RPS served at saturation | 1.46 ms | 0%     |
+
+At saturation Rapira uses about 90% of its CPU and k6 about 78% of its CPUs. The numbers describe a hello-world handler and include the Docker Desktop network overhead.
 
 ## Layout
 
@@ -34,6 +53,7 @@ benchmarks/k6/
   lib/hello.js            shared request and checks for GET /hello
   smoke.js                100 iterations, every check must pass
   load.js                 1000 RPS for 30s with latency and error thresholds
+  stress.js               ramping RPS until the server saturates
 docker/rapira/
   Dockerfile              php-embed-builder → rapira-builder → base → prod / dev
   config/rapira.toml      [http] + [http.pool] mode = "dispatcher", processes = 4
