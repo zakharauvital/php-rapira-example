@@ -1,0 +1,11 @@
+.dockerignore
+.gitignore
+.DS_Store
+README.md
+/docker-compose.yml
+/Makefile
+/.env
+/.idea
+/.claude
+/.git
+/app/vendor

@@ -1,0 +1,16 @@
+services:
+  app:
+    platform: linux/arm64
+    build:
+      context: .
+      dockerfile: docker/rapira/Dockerfile
+      target: dev
+      args:
+        UID: ${UID:-1000}
+        GID: ${GID:-1000}
+    working_dir: /var/www/html/app
+    volumes:
+      - ./app:/var/www/html/app
+      - ./docker/rapira/config/rapira.toml:/var/www/html/rapira.toml:ro
+    ports:
+      - '${APP_PORT:-8000}:8000'

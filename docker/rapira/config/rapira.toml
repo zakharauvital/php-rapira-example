@@ -1,0 +1,10 @@
+[http]
+listen = ":8000"
+
+[http.pool]
+entrypoint = "app/worker.php"
+mode = "dispatcher"
+processes = 4
+
+[log]
+level = "info"
