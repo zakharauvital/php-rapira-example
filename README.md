@@ -1,6 +1,6 @@
 # php-rapira-example
 
-An example of the Rapira application server in [Dispatcher mode](https://rapira.rs/docs/dispatcher) on PHP 8.5, Alpine, `linux/arm64`.
+An example of the Rapira application server in [Dispatcher mode](https://rapira.rs/docs/dispatcher#dispatcher-mode) on PHP 8.5, Alpine, `linux/arm64`.
 
 ## Quick start
 
@@ -43,6 +43,13 @@ docker/rapira/
 ## Configuration
 
 In Rapira 0.9.2 the worker count key is `http.pool.processes`. Each worker is a separate process that serves one request at a time.
+
+## Documentation
+
+- Dispatcher mode: [English](https://rapira.rs/docs/dispatcher#dispatcher-mode) · [Русский](https://rapira.rs/ru/docs/dispatcher#%D1%80%D0%B5%D0%B6%D0%B8%D0%BC-dispatcher)
+- [Configuration](https://rapira.rs/docs/configuration)
+- [Installation](https://rapira.rs/docs/intro/installation)
+- [Build from source](https://rapira.rs/docs/intro/build-from-source)
 
 ## License
 
