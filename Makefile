@@ -18,9 +18,9 @@ build: ## Build dev image
 	@printf "\033[0;36mBuilding dev image ...\033[0m\n"
 	@docker compose build
 
-build.prod: ## Build prod image (linux/arm64)
+build.prod: ## Build prod image
 	@printf "\033[0;36mBuilding prod image ...\033[0m\n"
-	@docker build --platform linux/arm64 -f docker/rapira/Dockerfile --target prod -t php-rapira-example:prod .
+	@docker build -f docker/rapira/Dockerfile --target prod -t php-rapira-example:prod .
 
 start: ## Start environment
 	@printf "\033[0;36mStarting environment ...\033[0m\n"

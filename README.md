@@ -1,6 +1,6 @@
 # php-rapira-example
 
-An example of the Rapira application server in [Dispatcher mode](https://rapira.rs/docs/dispatcher#dispatcher-mode) on PHP 8.5, Alpine, `linux/arm64`.
+An example of the Rapira application server in [Dispatcher mode](https://rapira.rs/docs/dispatcher#dispatcher-mode) on PHP 8.5 and Alpine.
 
 ## Quick start
 
