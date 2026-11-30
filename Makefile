@@ -8,7 +8,7 @@ APP_PORT ?= 8000
 
 help: ## Display available commands
 	@printf "\033[0;36mAvailable commands:\033[0m\n"
-	@grep -hE '^[a-zA-Z_.-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "\033[0;32m  %-15s\033[0m %s\n", $$1, $$2}'
+	@grep -hE '^[a-zA-Z0-9_.-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "\033[0;32m  %-15s\033[0m %s\n", $$1, $$2}'
 
 init: ## Create .env from .env.template with current UID/GID
 	@[[ -f .env ]] || sed -e "s/^UID=.*/UID=$$(id -u)/" -e "s/^GID=.*/GID=$$(id -g)/" .env.template > .env
