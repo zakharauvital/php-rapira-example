@@ -4,7 +4,7 @@ SHELL := /bin/bash
 
 APP_PORT ?= 8000
 
-.PHONY: help init build build.prod start stop restart logs shell composer.install check
+.PHONY: help init build build.prod start stop restart logs shell composer.install check k6.smoke k6.load
 
 help: ## Display available commands
 	@printf "\033[0;36mAvailable commands:\033[0m\n"
@@ -45,3 +45,11 @@ composer.install: ## Run composer install
 
 check: ## Send test request to app
 	@curl -sS http://127.0.0.1:$(APP_PORT)/hello
+
+k6.smoke: ## Run k6 smoke test
+	@printf "\033[0;36mk6 smoke test: \033[0m\n"
+	@docker compose --profile k6 run --rm k6 run /scripts/smoke.js
+
+k6.load: ## Run k6 load test (1000 RPS for 30s)
+	@printf "\033[0;36mk6 load test: \033[0m\n"
+	@docker compose --profile k6 run --rm k6 run /scripts/load.js

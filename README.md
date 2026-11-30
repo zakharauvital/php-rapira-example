@@ -13,12 +13,27 @@ make check   # curl http://127.0.0.1:8000/hello
 
 The PHP code stays in memory in Dispatcher mode, so run `make restart` after changing it.
 
+## Load testing
+
+[k6](https://grafana.com/docs/k6/latest/) runs in Docker through the `k6` compose profile, so no local install is needed. Start the environment first.
+
+```sh
+make k6.smoke   # 100 requests, all checks must pass
+make k6.load    # 1000 RPS for 30s
+```
+
+`load.js` thresholds: `p(95) < 50ms`, `p(99) < 100ms`, under 1% failed requests, no dropped iterations.
+
 ## Layout
 
 ```
 app/
   worker.php              the receive() loop from the documentation
   src/App.php             the handler, created once per worker
+tests/k6/
+  lib/hello.js            shared request and checks for GET /hello
+  smoke.js                100 iterations, every check must pass
+  load.js                 1000 RPS for 30s with latency and error thresholds
 docker/rapira/
   Dockerfile              php-embed-builder → rapira-builder → base → prod / dev
   config/rapira.toml      [http] + [http.pool] mode = "dispatcher", processes = 4
