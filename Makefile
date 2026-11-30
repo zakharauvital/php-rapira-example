@@ -54,6 +54,6 @@ k6.load: ## Run k6 load test (1000 RPS for 30s)
 	@printf "\033[0;36mk6 load test: \033[0m\n"
 	@docker compose --profile k6 run --rm k6 run /scripts/load.js
 
-k6.stress: ## Run k6 stress test (ramp 1000 -> 20000 RPS, stops at the limit)
+k6.stress: ## Run k6 stress test (ramp 1000 -> 50000 RPS, stops at the limit)
 	@printf "\033[0;36mk6 stress test: \033[0m\n"
 	@docker compose --profile k6 run --rm k6 run /scripts/stress.js
